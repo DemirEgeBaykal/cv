@@ -31,7 +31,6 @@
 ::-webkit-scrollbar-thumb {
     background: var(--primary-blue);
     border-radius: 4px 0 0 4px;
-    
 }
 
 ::selection {
@@ -50,27 +49,14 @@ body {
 }
 
 @keyframes drop-in {
-    from {
-        opacity: 0;
-        transform: translateY(-60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0px);
-    }
+    from { opacity: 0; transform: translateY(-60px); }
+    to { opacity: 1; transform: translateY(0px); }
 }
 
 @keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
-
 
 .content-wrapper {
     min-height: calc(100vh - 90px);
@@ -87,7 +73,6 @@ hr {
     border: 0;
     border-top: 1px solid var(--secondary-blue);
     margin: 16px 8px 8px 0;
-
     opacity: 0;
     animation: fade-in 1s ease forwards;
     animation-delay: 1s;
@@ -223,7 +208,6 @@ h3 {
     border-left: 4px solid rgb(190, 48, 48);
     margin-right: 8px;
     margin-bottom: 12px;
-
 }
 
 #greeting {
@@ -954,11 +938,17 @@ h3 {
 }
 
 .lang-flag {
-    width: 24px;
-    height: 20px;
+    height: 1em;
+    width: 1.4em;
     object-fit: cover;
-    margin-right: 4px;
-    border-radius: 4px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.competition-card.competition-card-wide {
+    width: calc(100% - 8px) !important;
+    flex-basis: 100%;
 }
 
 @media screen and (max-width: 768px) {
@@ -970,7 +960,6 @@ h3 {
     .test-score {
         font-size: 30px;
     }
-
 
     #greeting-lang {
         display: flex;
