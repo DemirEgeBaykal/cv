@@ -4,30 +4,281 @@
 <head>
     <meta charset="UTF-8">
     <title>Demir Ege Baykal | Portfolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,300,400,500,700,900" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="cv-style.css">
-    <link rel="icon" href="/img/favicon-black.png" type="image/x-icon">
-    <link rel="icon" href="/img/favicon-white.png" type="image/x-icon" media="(prefers-color-scheme: dark)">
-    <meta name="keywords"
-        content="hönigs, honigs, deniz honigs, deniz hönigs, dens dev, densdev, dens, saint joseph, student dev">
-    <meta name="description" content="I'm Deniz Hönigs, a 12th grade student studying in Lycée Saint-Joseph d'Istanbul">
+    <style>
+/*#region General*/
+:root {
+    --primary-blue: #3b5ae4; --secondary-blue: #cbd3ff; --tertiary-blue: #f3f5ff;
+    --primary-yellow: #9e8b1c; --secondary-yellow: #fff9d9; --tertiary-yellow: #fffdf2;
+    --primary-red: #be3030; --secondary-red: #fce9e9; --tertiary-red: #fff3f3;
+    --primary-purple: #6f3ff5; --secondary-purple: #e6e3ff; --tertiary-purple: #f7f6ff;
+    --secondary-text: #545660; --background: #ffffff;
+    --standard-box-shadow: 0 0px 8px rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar { width: 8px; margin-top: 1px; height: 1px; }
+::-webkit-scrollbar-track { background: var(--secondary-blue); margin: 2px; }
+::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 4px 0 0 4px; }
+::selection { background-color: var(--secondary-blue); color: var(--primary-blue); }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, var(--secondary-blue) 200px, rgba(243, 245, 255, 0.5) 500px);
+    background-size: cover; background-repeat: no-repeat;
+    margin: 24px; overflow-y: scroll; user-select: none;
+}
+@keyframes drop-in { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.content-wrapper { min-height: calc(100vh - 90px); display: flex; flex-direction: column; }
+a { text-decoration: underline; color: inherit; }
+hr {
+    border: 0; border-top: 1px solid var(--secondary-blue); margin: 16px 8px 8px 0;
+    opacity: 0; animation: fade-in 1s ease forwards; animation-delay: 1s;
+}
+h3 { line-height: 1.2; }
+.spacing-30 { margin-bottom: 30px; }
+.tooltip { border-bottom: 1px dotted; position: relative; display: inline-block; cursor: help; z-index: 30; }
+.black-dotted-tooltip { border-bottom: black 1px dotted !important; }
+.tooltip .tooltip-text {
+    visibility: hidden; min-width: 360px; width: fit-content; background-color: var(--tertiary-blue);
+    font-weight: 400; color: #000; text-shadow: none; font-size: 14px; text-align: center; padding: 6px;
+    border-radius: 4px; position: absolute; z-index: 1; top: 150%; left: 50%; transform: translateX(-50%);
+    box-shadow: var(--standard-box-shadow); border: 1px dotted var(--secondary-blue); opacity: 1 !important;
+}
+.tooltip .tooltip-text::after {
+    content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -5px; border-width: 5px;
+    border-style: solid; border-color: transparent transparent var(--secondary-blue) transparent;
+}
+.tooltip:hover .tooltip-text { visibility: visible; }
+.section-title {
+    margin-bottom: 8px; color: var(--primary-blue); font-size: 24px; font-weight: 600; cursor: pointer;
+    opacity: 0; transform: translateY(-60px); animation: drop-in 1s ease forwards;
+    animation-delay: calc(var(--animation-delay) * var(--index));
+}
+.center-override {
+    display: flex !important; justify-content: center !important; align-items: center !important;
+    flex-direction: row !important; text-align: center !important;
+}
+/*#endregion General*/
+
+/*#region Info*/
+.info {
+    background-color: #fff; box-shadow: var(--standard-box-shadow); border-radius: 4px; padding: 4px;
+    border-left: 4px solid var(--primary-blue); margin: 0 8px 24px 0;
+    display: flex; flex-direction: row; justify-content: space-between;
+}
+.info-text { width: calc(100% - 190px); padding: 4px; text-align: justify; font-size: 14px; user-select: text; }
+.info-links-container { display: flex; flex-direction: column; align-items: flex-end; margin-left: 8px; width: 160px; }
+.info-link {
+    margin: 4px; color: var(--primary-blue); background-color: var(--tertiary-blue); font-weight: 600;
+    cursor: pointer; text-decoration: none; padding: 4px; border-radius: 4px; width: 100%; text-align: center;
+}
+#greeting { display: flex; flex-direction: column; margin: 0 !important; }
+#greeting h1, #greeting h2 { margin: 0; padding: 0; }
+#greeting h1 span { color: var(--primary-blue); }
+#greeting-lang { display: flex; flex-direction: row; justify-content: space-between; height: fit-content; margin: 0 !important; }
+#language-selector { height: 30%; margin-right: 8px; margin-top: 24px; }
+/*#endregion Info*/
+
+/*#region Languages*/
+.lang-card {
+    background-color: #fff; border-radius: 4px; box-shadow: var(--standard-box-shadow); padding: 8px;
+    width: 300px !important; height: 64px; flex-grow: 1; margin: 0 8px 8px 0; display: flex; flex-direction: row;
+}
+.lang-info { display: flex; flex-direction: column; padding-left: 8px; }
+.lang-name { font-size: 24px; margin: 4px 0; font-weight: 600; display: flex; flex-direction: row; }
+.lang-card img { width: 80px; height: 64px; object-fit: cover; margin-right: 8px; border-radius: 4px; }
+.lang-level { font-size: 16px; margin: 0px 0 28px 0; font-weight: 400; width: fit-content; }
+.lang-card-filler { background-color: transparent; padding: 0; width: 324px !important; flex-grow: 1; }
+/*#endregion Languages*/
+
+/*#region Education*/
+.school-card, .course-card {
+    background-color: #fff; border-radius: 4px; box-shadow: var(--standard-box-shadow); padding: 8px;
+    flex-grow: 1; margin: 0 8px 8px 0; display: flex; flex-direction: column;
+}
+.school-card { width: 640px !important; }
+.course-card { width: 420px !important; }
+.school-card-primary, .course-card-primary {
+    border-radius: 4px; display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+    width: calc(100% - 12px); min-height: 60px; max-height: 160px; padding: 8px 0 0 8px;
+}
+.school-card-primary { background-color: var(--secondary-yellow); border-left: 4px solid var(--primary-yellow); }
+.course-card-primary { background-color: var(--secondary-purple); border-left: 4px solid var(--primary-purple); }
+.school-card-primary h3 { color: var(--primary-yellow); }
+.course-card-primary h3 { color: var(--primary-purple); }
+.school-card-primary img, .course-card-primary img { height: 52px; margin: 0 8px 8px 0; }
+.education-type { font-size: 14px; color: var(--secondary-text); margin: 0; }
+.education-name { font-size: 24px; margin: 0 0 6px 0; font-weight: 600; display: flex; flex-direction: row; }
+.school-card-filler { background-color: transparent; padding: 0; width: 664px !important; flex-grow: 1; }
+.course-card-filler { background-color: transparent; padding: 0; width: 444px !important; flex-grow: 1; }
+/*#endregion Education*/
+
+/*#region Experience*/
+.horizontal-links { display: flex; flex-direction: row; justify-content: center; margin: 0 8px 0 0; }
+.internship-card, .experience-card, .student-card {
+    background-color: #fff; border-radius: 4px; box-shadow: var(--standard-box-shadow); padding: 8px;
+    margin-bottom: 16px; margin: 0 8px 8px 0; flex-grow: 1;
+}
+.internship-card, .student-card { width: 480px; }
+.experience-card { width: 720px; }
+.internship-card-filler, .experience-card-filler, .student-card-filler { background-color: transparent; padding: 0; flex-grow: 1; }
+.experience-card-filler { width: 744px !important; }
+.internship-card-filler, .student-card-filler { width: 504px !important; }
+.internship-card-primary, .experience-card-primary, .student-card-primary {
+    padding-left: 8px; border-radius: 4px; display: flex; flex-direction: row; align-items: center;
+}
+.internship-card-primary { background-color: var(--secondary-yellow); border-left: 4px solid var(--primary-yellow); height: 64px; }
+.experience-card-primary {
+    background-color: var(--secondary-purple); border-left: 4px solid var(--primary-purple);
+    min-height: 60px; max-height: 160px; padding: 8px;
+}
+.student-card-primary { background-color: var(--secondary-blue); border-left: 4px solid var(--primary-blue); height: 64px; }
+.experience-card-primary img, .internship-card-primary img, .student-card-primary img { height: 40px; margin: 0 8px; }
+.experience-info, .internship-info, .student-info { margin-left: 8px; padding-left: 12px; height: calc(100% - 12px); }
+.experience-info { border-left: 2px solid var(--primary-purple); }
+.internship-info { border-left: 2px solid var(--primary-yellow); }
+.student-info { border-left: 2px solid var(--primary-blue); }
+.experience-info h3, .internship-info h3, .student-info h3 { margin: 0; margin-top: 2px; font-size: 24px; }
+.experience-info h3 { color: var(--primary-purple); margin-top: 4px; }
+.internship-info h3 { color: var(--primary-yellow); }
+.student-info h3 { color: var(--primary-blue); }
+.experience-info p, .internship-info p, .student-info p {
+    margin: 0; margin-top: -4px; padding: 4px 0 8px 0; font-size: 14px; color: var(--secondary-text);
+}
+.experience-tags-container { display: flex; flex-direction: row; flex-wrap: wrap; margin: 4px -4px -4px -4px; }
+.experience-tag, .internship-tag, .student-tag {
+    padding: 4px 8px; font-size: 14px; width: fit-content; text-align: center; border-radius: 4px; margin: 4px;
+}
+.experience-tag { background-color: var(--tertiary-purple); border: 1px dashed var(--primary-purple); color: var(--primary-purple); }
+.internship-tag { background-color: var(--tertiary-yellow); border: 1px dashed var(--primary-yellow); color: var(--primary-yellow); }
+.student-tag { background-color: var(--tertiary-blue); border: 1px dashed var(--primary-blue); color: var(--primary-blue); }
+.experience-tag i, .internship-tag i, .student-tag i { margin-right: 6px; }
+.experience-desc, .internship-desc, .student-desc {
+    padding: 8px; font-size: 14px; color: var(--secondary-text); margin: 0; text-align: justify;
+    border-radius: 4px; margin-top: 8px; user-select: text;
+}
+.experience-desc { background-color: var(--tertiary-purple); }
+.internship-desc { background-color: var(--tertiary-yellow); }
+.student-desc { background-color: var(--tertiary-blue); }
+.student-card-secondary { display: flex; flex-direction: column; }
+/*#endregion Experience*/
+
+/*#region Test Results*/
+.cards-container {
+    padding: 0 10px; overflow: hidden; max-height: 0; transition: max-height 0.5s ease, padding 0.5s ease;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+}
+.cards-container.active, .cards-container-inner {
+    display: flex; flex-direction: row; flex-wrap: wrap; overflow-x: hidden; overflow-y: hidden;
+}
+.chevron { transition: transform 0.3s ease; display: inline-block; margin: 0 8px; }
+.chevron.rotate { transform: rotate(90deg); }
+.test-card {
+    background-color: #fff; border-radius: 4px; box-shadow: var(--standard-box-shadow); padding: 8px;
+    margin-bottom: 16px; width: 360px !important; margin: 0 8px 8px 0; flex-grow: 1;
+}
+.test-card-filler { background-color: transparent; padding: 0; width: 384px !important; flex-grow: 1; }
+.test-card-primary {
+    background-color: var(--secondary-blue); border-left: 4px solid var(--primary-blue); padding-left: 8px;
+    border-radius: 4px; display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+}
+.test-info h3 { margin: 0; padding-top: 8px; font-size: 24px; color: var(--primary-blue); }
+.test-info p { margin: 0; margin-bottom: 8px; font-size: 14px; color: var(--secondary-text); }
+.test-score { font-size: 36px; color: var(--primary-blue); font-weight: 600; padding-right: 8px; }
+.test-score span { font-size: 16px; color: var(--secondary-text); font-weight: 400; }
+.test-card-secondary { display: flex; flex-direction: column; }
+.test-subscore {
+    display: flex; flex-direction: row; justify-content: space-between; background-color: var(--tertiary-blue);
+    margin-top: 4px; border-radius: 2px;
+}
+.test-subscore p { margin: 0; padding: 4px 8px; font-size: 14px; color: var(--secondary-text); }
+.view-certificate, .certificate-pending {
+    display: flex; flex-direction: row; margin: 4px; margin-bottom: -4px; opacity: 0.8; justify-content: center;
+    width: fit-content; align-self: center; z-index: 21; text-wrap: nowrap; text-decoration: none;
+}
+.view-certificate:hover { opacity: 1; background-color: var(--tertiary-blue); transition: 0.15s ease-in-out; }
+.view-certificate {
+    align-self: center; cursor: pointer; color: var(--primary-blue); border-radius: 4px; padding: 4px;
+    transition: 0.15s ease-in-out;
+}
+.view-certificate img { width: 24px; margin-right: 4px; }
+/*#endregion Test Results*/
+
+/*#region Competitions*/
+.competition-card {
+    background-color: #fff; border-radius: 4px; box-shadow: var(--standard-box-shadow); padding: 8px;
+    margin-bottom: 16px; width: 480px !important; margin: 0 8px 8px 0; flex-grow: 1; overflow-x: hidden;
+}
+.competition-card-filler { background-color: transparent; padding: 0; width: 504px !important; flex-grow: 1; }
+.competition-card-primary {
+    background-color: var(--secondary-red); border-left: 4px solid var(--primary-red); padding-left: 8px;
+    border-radius: 4px; display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+}
+.competition-info h3 { margin: 0; padding-top: 8px; font-size: 24px; color: var(--primary-red); }
+.competition-info p { margin: 0; padding: 4px 0 8px 0; font-size: 14px; color: var(--secondary-text); }
+.competition-card-secondary { display: flex; flex-direction: column; }
+.competition-item {
+    display: flex; flex-direction: row; justify-content: space-between; margin-top: 4px; border-radius: 2px;
+    max-height: 32px !important; overflow-x: auto;
+}
+.competition-item p {
+    margin: 0 0 0 4px; padding: 4px 8px; font-size: 14px; color: var(--secondary-text);
+    background-color: var(--tertiary-red); border-radius: 4px; display: flex; flex-direction: row;
+    justify-content: center; align-items: center; flex-grow: 1; text-align: center; width: 120px; text-wrap: nowrap;
+}
+.competition-year {
+    background-color: var(--secondary-red) !important; margin-left: 0 !important; font-weight: 600;
+    max-width: 50px !important; width: 50px !important;
+}
+.view-competition-certificate {
+    display: flex; flex-direction: row; opacity: 0.8; justify-content: center; width: fit-content;
+    align-self: center; cursor: pointer; color: var(--primary-blue);
+}
+.view-competition-certificate img { width: 24px; margin-right: 4px; }
+/*#endregion Competitions*/
+
+.footer {
+    text-align: center; position: relative; background-color: var(--secondary-blue);
+    padding: 16px; margin: 32px -24px -24px -24px;
+}
+.radio-inputs {
+    position: relative; display: flex; flex-wrap: wrap; border-radius: 4px; background-color: #fff;
+    box-sizing: border-box; box-shadow: var(--standard-box-shadow); padding-right: 4px; width: 360px; font-size: 14px;
+}
+.radio-inputs .radio { flex: 1 1 auto; text-align: center; }
+.radio-inputs .radio input { display: none; }
+.radio-inputs .radio .radio-lang {
+    display: flex; cursor: pointer; align-items: center; justify-content: center; border-radius: 4px;
+    border: none; padding: .5rem 0; color: var(--primary-blue); transition: all .2s ease-in-out;
+}
+.radio-inputs .radio input:checked+.radio-lang { background-color: var(--secondary-blue); font-weight: 600; }
+.radio-lang { background-color: var(--tertiary-blue); margin: 4px 0 4px 4px; }
+.lang-flag { width: 24px; height: 20px; object-fit: cover; margin-right: 4px; border-radius: 4px; }
+
+@media screen and (max-width: 768px) {
+    body { margin-right: 2px; margin-left: 8px; }
+    .test-score { font-size: 30px; }
+    #greeting-lang { display: flex; flex-direction: column-reverse; align-items: center; }
+    #language-selector { margin-top: 0; margin-bottom: 24px; }
+    #greeting { text-align: center; }
+    #greeting h2 { margin-top: 12px; }
+    #greeting h1, #greeting h2 { margin-right: 10px; }
+    .footer { margin: 32px -2px -24px -8px; }
+    .info { flex-direction: column; }
+    .info-text { width: calc(100% - 24px); }
+    .info-links-container { width: calc(100%); margin-left: 0; flex-direction: row; }
+    .experience-info h3, .internship-info h3, .student-info h3, .competition-info h3,
+    .education-name, .lang-name, .section-title, .test-info h3 { font-size: 20px; }
+    .lang-name { padding-top: 4px; }
+}
+</style>
+    <link rel="icon" href="img/favicon-black.png" type="image/x-icon">
+    <link rel="icon" href="img/favicon-white.png" type="image/x-icon" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="I'm Demir Ege Baykal, a 12th grade student at Lycée Saint-Joseph d'Istanbul">
     <script src="https://kit.fontawesome.com/8c71c4d8b8.js" crossorigin="anonymous"></script>
-
-    <meta property="og:title" content="Deniz Hönigs | Portfolio">
-    <meta property="og:description"
-        content="I'm Deniz Hönigs, a 12th grade student studying in Lycée Saint-Joseph d'Istanbul">
-    <meta property="og:image" content="http://denizhonigs.com/img/your-image.jpg">
-    <meta property="og:url" content="http://denizhonigs.com">
+    <meta property="og:title" content="Demir Ege Baykal | Portfolio">
+    <meta property="og:description" content="I'm Demir Ege Baykal, a 12th grade student at Lycée Saint-Joseph d'Istanbul">
     <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Deniz Hönigs | Portfolio">
-    <meta name="twitter:description"
-        content="I'm Deniz Hönigs, a 12th grade student studying in Lycée Saint-Joseph d'Istanbul">
-    <meta name="twitter:image" content="http://denizhonigs.com/img/your-image.jpg">
-    <meta name="twitter:url" content="http://denizhonigs.com">
 </head>
 
 <body>
@@ -40,17 +291,15 @@
             <div class="radio-inputs" id="language-selector">
                 <label class="radio">
                     <input type="radio" name="language" value="en" checked>
-                    <span class="radio-lang"><img class="lang-flag" src="../img/gb.svg">English</span>
+                    <span class="radio-lang"><img class="lang-flag" src="../img/gb.svg" alt="UK">English</span>
                 </label>
                 <label class="radio">
                     <input type="radio" name="language" value="tr">
-                    <span class="radio-lang">
-                        <img class="lang-flag" src="../img/tr.svg">Türkçe</span>
+                    <span class="radio-lang"><img class="lang-flag" src="../img/tr.svg" alt="Türkiye">Türkçe</span>
                 </label>
-
                 <label class="radio">
                     <input type="radio" name="language" value="fr">
-                    <span class="radio-lang"><img class="lang-flag" src="../img/fr.svg">Français</span>
+                    <span class="radio-lang"><img class="lang-flag" src="../img/fr.svg" alt="France">Français</span>
                 </label>
             </div>
         </div>
@@ -61,20 +310,16 @@
             <div class="info-text">
                 <span data-translate="intro"></span>
                 <span class="experience-tags-container">
-                    <div class="student-tag"><i class="fa-solid fa-envelope"> </i>denizhonigs05@gmail.com</div>
-                    <div class="student-tag"><i class="fa-solid fa-globe"> </i>denizhonigs.com</div>
-                    <div class="student-tag"><i class="fa-brands fa-discord"> </i>densdev</div>
-
+                    <div class="student-tag"><i class="fa-solid fa-envelope"> </i>demirege.baykal@gmail.com</div>
                 </span>
             </div>
             <div class="info-links-container">
-                <a class="info-link" href="https://www.linkedin.com/in/deniz-h%C3%B6nigs-213261273/" target="_blank"><i
+                <a class="info-link" href="https://tr.linkedin.com/in/demir-ege-baykal-1454a1269" target="_blank"><i
                         class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                <a class="info-link" href="https://github.com/denswastaken" target="_blank"><i
-                        class="fa-brands fa-github"></i> Github</a>
             </div>
         </div>
 
+        <!-- EXPERIENCE -->
         <h2 class="section-title" data-target="experience-container">
             <span class='chevron'>❯</span>
             <span data-translate="experience"></span>
@@ -83,128 +328,131 @@
             <div class="cards-container-inner">
                 <div class="experience-card">
                     <div class="experience-card-primary">
-                        <img src="../img/dropoutcode.png" alt="Dropout Code Logo">
+                        <img src="img/conscius.png" alt="Conscius Robotics Logo">
                         <span class="experience-info">
-                            <h3><span data-translate="cofounder"></span>, <span data-translate="gamedev"></span></h3>
-                            <p><span data-translate="nov"></span> 2020 - <span data-translate="nov"></span> 2022</p>
+                            <h3 data-translate="cofounder_captain"></h3>
+                            <p>Conscius Robotics • 2024 - 2026</p>
                         </span>
                     </div>
                     <div class="experience-card-secondary">
                         <div class="experience-tags-container">
-                            <div class="experience-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="software"></span></div>
-                            <div class="experience-tag"><i class="fa-solid fa-dice-d6"></i><span
-                                    data-translate="game"></span></div>
-                            <div class="experience-tag"><i class="fa-brands fa-unity"></i>Unity</div>
-                            <div class="experience-tag"><i class="fa-brands fa-android"></i>Android</div>
+                            <div class="experience-tag"><i class="fa-solid fa-robot"></i>FRC</div>
+                            <div class="experience-tag"><i class="fa-solid fa-gears"></i><span data-translate="design"></span></div>
+                            <div class="experience-tag"><i class="fa-solid fa-chess"></i><span data-translate="strategy"></span></div>
+                            <div class="experience-tag"><i class="fa-solid fa-users"></i><span data-translate="leadership"></span></div>
                         </div>
-                        <p class="experience-desc" data-translate="dropout_desc_1">
-                        </p>
+                        <p class="experience-desc" data-translate="conscius_desc"></p>
                     </div>
                 </div>
                 <div class="experience-card">
                     <div class="experience-card-primary">
-                        <img src="../img/dropoutcode.png" alt="Dropout Code Logo">
+                        <img src="img/ftc.png" alt="FTC Logo">
                         <span class="experience-info">
-                            <h3><span data-translate="cofounder"></span>, <span data-translate="project_manager"></span>
-                            </h3>
-                            <p><span data-translate="nov"></span> 2022 - <span data-translate="jun"></span> 2024</p>
+                            <h3 data-translate="event_director"></h3>
+                            <p>Kadıköy FTC Off-Season • 2026</p>
                         </span>
                     </div>
                     <div class="experience-card-secondary">
                         <div class="experience-tags-container">
-                            <div class="experience-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="software"></span></div>
-                            <div class="experience-tag"><i class="fa-solid fa-diagram-project"></i><span
-                                    data-translate="project_management"></span></div>
-                            <div class="experience-tag"><i class="fa-brands fa-unity"></i>Unity</div>
-                            <div class="experience-tag"><i class="fa-brands fa-steam"></i>Steam</div>
-                            <div class="experience-tag"><i class="fa-brands fa-apple"></i>iOS</div>
-                            <div class="experience-tag"><i class="fa-brands fa-android"></i>Android</div>
+                            <div class="experience-tag"><i class="fa-solid fa-calendar-check"></i><span data-translate="events"></span></div>
+                            <div class="experience-tag"><i class="fa-solid fa-diagram-project"></i><span data-translate="logistics"></span></div>
+                            <div class="experience-tag"><i class="fa-solid fa-users"></i><span data-translate="leadership"></span></div>
                         </div>
-                        <p class="experience-desc" data-translate="dropout_desc_2">
-                        </p>
+                        <p class="experience-desc" data-translate="ftc_desc"></p>
                     </div>
                 </div>
-
                 <div class="experience-card-filler"></div>
                 <div class="experience-card-filler"></div>
-            </div>
-
-            <div class="cards-container-inner">
-                <div class="internship-card">
-                    <div class="internship-card-primary">
-                        <img src="../img/koda.png" alt="Kod-A Logo">
-                        <span class="internship-info">
-                            <h3 data-translate="intern"></h3>
-                            <p><span data-translate="aug"></span> 2021</p>
-                        </span>
-
-                    </div>
-                    <div class="experience-card-secondary">
-                        <div class="experience-tags-container">
-                            <div class="internship-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="software"></span></div>
-                            <div class="internship-tag"><i class="fa-solid fa-database"></i><span
-                                    data-translate="databases"></span></div>
-                            <div class="internship-tag"><i class="fa-solid fa-server"></i><span
-                                    data-translate="big_data"></span></div>
-                        </div>
-                        <p class="internship-desc" data-translate="koda_desc">
-                        </p>
-                    </div>
-                </div>
-                <div class="internship-card">
-                    <div class="internship-card-primary">
-                        <img src="../img/fibabanka.png" alt="Fibabanka Logo">
-                        <span class="internship-info">
-                            <h3 data-translate="intern"></h3>
-                            <p><span data-translate="aug"></span> 2023</p>
-                        </span>
-
-                    </div>
-                    <div class="experience-card-secondary">
-                        <div class="experience-tags-container">
-                            <div class="internship-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="software"></span></div>
-                            <div class="internship-tag"><i class="fa-solid fa-chart-line"></i><span
-                                    data-translate="fintech"></span></div>
-                        </div>
-                        <p class="internship-desc" data-translate="fibabanka_desc">
-                        </p>
-                    </div>
-                </div>
-                <div class="internship-card">
-                    <div class="internship-card-primary">
-                        <img src="../img/fmss.png" alt="FMSS Logo">
-                        <span class="internship-info">
-                            <h3 data-translate="intern"></h3>
-                            <p><span data-translate="jun"></span> 2024</p>
-                        </span>
-
-                    </div>
-                    <div class="experience-card-secondary">
-                        <div class="experience-tags-container">
-                            <div class="internship-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="software"></span></div>
-                            <div class="internship-tag"><i class="fa-solid fa-cart-shopping"></i><span
-                                    data-translate="ecommerce"></span></div>
-                            <div class="internship-tag"><i class="fa-brands fa-apple"></i>iOS</div>
-                            <div class="internship-tag"><i class="fa-brands fa-android"></i>Android</div>
-                        </div>
-                        <p class="internship-desc" data-translate="fmss_desc">
-                        </p>
-                    </div>
-                </div>
-
-                <div class="internship-card-filler"></div>
-                <div class="internship-card-filler"></div>
-
             </div>
         </div>
 
         <hr>
 
+        <!-- INTERNSHIPS -->
+        <h2 class="section-title" data-target="internships-container">
+            <span class='chevron'>❯</span>
+            <span data-translate="internships"></span>
+        </h2>
+        <div class="cards-container" id="internships-container">
+            <div class="cards-container-inner">
+                <div class="internship-card">
+                    <div class="internship-card-primary">
+                        <img src="img/toyota.png" alt="Toyota Logo">
+                        <span class="internship-info">
+                            <h3 data-translate="intern"></h3>
+                            <p>Toyota • <span data-translate="jul"></span> 2026</p>
+                        </span>
+                    </div>
+                    <div class="experience-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="internship-tag"><i class="fa-solid fa-industry"></i><span data-translate="production"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-gears"></i><span data-translate="automation"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-car"></i>TPS</div>
+                        </div>
+                        <p class="internship-desc" data-translate="toyota_desc"></p>
+                        <a class="view-certificate" href="certs/exp/toyota.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    </div>
+                </div>
+                <div class="internship-card">
+                    <div class="internship-card-primary">
+                        <img src="img/egeendustri.png" alt="Ege Endüstri Logo">
+                        <span class="internship-info">
+                            <h3 data-translate="intern"></h3>
+                            <p>Ege Endüstri • <span data-translate="aug"></span> 2025</p>
+                        </span>
+                    </div>
+                    <div class="experience-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="internship-tag"><i class="fa-solid fa-industry"></i><span data-translate="production"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-gears"></i><span data-translate="automation"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-cube"></i>FEA • Ansys</div>
+                        </div>
+                        <p class="internship-desc" data-translate="ege_desc"></p>
+                        <a class="view-certificate" href="certs/exp/ege_endustri.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    </div>
+                </div>
+                <div class="internship-card">
+                    <div class="internship-card-primary">
+                        <img src="img/alpin.png" alt="Alpin Çorap Logo">
+                        <span class="internship-info">
+                            <h3 data-translate="intern"></h3>
+                            <p>Alpin Çorap • <span data-translate="jul"></span> 2025</p>
+                        </span>
+                    </div>
+                    <div class="experience-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="internship-tag"><i class="fa-solid fa-robot"></i><span data-translate="robotics"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-gears"></i><span data-translate="automation"></span></div>
+                        </div>
+                        <p class="internship-desc" data-translate="alpin_desc"></p>
+                        <a class="view-certificate" href="certs/exp/alpin.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    </div>
+                </div>
+                <div class="internship-card">
+                    <div class="internship-card-primary">
+                        <img src="img/fmss.png" alt="FMSS Logo">
+                        <span class="internship-info">
+                            <h3 data-translate="intern"></h3>
+                            <p>FMSS • 2024</p>
+                        </span>
+                    </div>
+                    <div class="experience-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="internship-tag"><i class="fa-solid fa-code"></i><span data-translate="software"></span></div>
+                            <div class="internship-tag"><i class="fa-solid fa-server"></i>Frontend • Backend</div>
+                        </div>
+                        <p class="internship-desc" data-translate="fmss_desc"></p>
+                        <a class="view-certificate" href="certs/exp/fmss.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    </div>
+                </div>
+                <div class="internship-card-filler"></div>
+                <div class="internship-card-filler"></div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- EDUCATION -->
         <h2 class="section-title" data-target="education-container">
             <span class='chevron'>❯</span>
             <span data-translate="education"></span>
@@ -214,24 +462,21 @@
                 <div class="school-card">
                     <div class="school-card-primary">
                         <span class="school-info">
-                            <p class="education-type"><span data-translate="primary_school"></span>&nbsp;• 2012-2020</p>
-                            <h3 class="education-name" data-translate="bilfen"></h3>
+                            <p class="education-type"><span data-translate="high_school"></span>&nbsp;• 2022-2027</p>
+                            <h3 class="education-name" data-translate="saint_joseph"></h3>
                         </span>
-                        <img src="../img/bilfen.png" alt="Bilfen Logo">
+                        <img src="img/sj.png" alt="Saint-Joseph Logo">
                     </div>
-                    <a class="view-certificate" href="https://bilfen.com" target="_blank"><img src="../img/link.svg"
-                            alt=""><span data-translate="visit_site"></span></a>
+                    <a class="view-certificate" href="https://sj.k12.tr" target="_blank"><img src="img/link.svg" alt=""><span data-translate="visit_site"></span></a>
                 </div>
                 <div class="school-card">
                     <div class="school-card-primary">
                         <span class="school-info">
-                            <p class="education-type"><span data-translate="high_school"></span>&nbsp;• 2020-2025</p>
-                            <h3 class="education-name" data-translate="saint_joseph"></h3>
+                            <p class="education-type"><span data-translate="edu_deneyap"></span>&nbsp;• 2022 - <span data-translate="current"></span></p>
+                            <h3 class="education-name">DENEYAP - T3 Foundation</h3>
                         </span>
-                        <img src="../img/sj.png" alt="Saint-Joseph Logo">
+                        <img src="img/deneyap.png" alt="DENEYAP Logo">
                     </div>
-                    <a class="view-certificate" href="https://sj.k12.tr" target="_blank"><img src="../img/link.svg"
-                            alt=""><span data-translate="visit_site"></span></a>
                 </div>
                 <div class="school-card-filler"></div>
             </div>
@@ -240,72 +485,30 @@
                 <div class="course-card">
                     <div class="course-card-primary">
                         <span class="course-info">
-                            <p class="education-type">Unity Engine • 2020-2022</p>
-                            <h3 class="education-name">Kodlama Atölyesi</h3>
+                            <p class="education-type"><span data-translate="edu_cu"></span>&nbsp;• 2018-2021</p>
+                            <h3 class="education-name">Küçükçekmece Çocuk Üniversitesi</h3>
                         </span>
-                        <img src="../img/kodlama.png" alt="Kodlama Atölyesi Logo">
+                        <img src="img/cocuk-universitesi.png" alt="Çocuk Üniversitesi Logo">
                     </div>
-                    <a class="view-certificate" href="https://kodlamaatolyesi.com" target="_blank"><img
-                            src="../img/link.svg" alt=""><span data-translate="visit_site"></span></a>
-
                 </div>
                 <div class="course-card">
                     <div class="course-card-primary">
                         <span class="course-info">
-                            <p class="education-type">Udemy</p>
-                            <h3 class="education-name"><span data-translate="webdev"></span></h3>
+                            <p class="education-type"><span data-translate="edu_uze"></span>&nbsp;• 2014-2018</p>
+                            <h3 class="education-name">ÜZE</h3>
                         </span>
-                        <img src="../img/udemy.png" alt="Udemy Logo">
+                        <img src="img/uze.png" alt="ÜZE Logo">
                     </div>
-                    <a class="view-certificate" href="/certs/code/udemy_web.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
                 </div>
                 <div class="course-card">
                     <div class="course-card-primary">
                         <span class="course-info">
-                            <p class="education-type">Great Learning</p>
-                            <h3 class="education-name">Github</h3>
+                            <p class="education-type"><span data-translate="edu_typ"></span>&nbsp;• 2022-2023</p>
+                            <h3 class="education-name">Teknoloji Yetkinlikleri Programı</h3>
                         </span>
-                        <img src="../img/greatlearning.png" alt="Great Learning Logo">
-
+                        <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
                     </div>
-                    <a class="view-certificate" href="/certs/code/greatlearning_github.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
                 </div>
-                <div class="course-card">
-                    <div class="course-card-primary">
-                        <span class="course-info">
-                            <p class="education-type">HackerRank</p>
-                            <h3 class="education-name">CSS</h3>
-                        </span>
-                        <img src="../img/hackerrank.png" alt="HackerRank Logo">
-                    </div>
-                    <a class="view-certificate" href="/certs/code/hackerrank_css.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-                <div class="course-card">
-                    <div class="course-card-primary">
-                        <span class="course-info">
-                            <p class="education-type">Bilgeİş</p>
-                            <h3 class="education-name">Python - 1</h3>
-                        </span>
-                        <img src="../img/bilgeis.png" alt="Türkiye - EU">
-                    </div>
-                    <a class="view-certificate" href="/certs/code/bilgeis_python1.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-                <div class="course-card">
-                    <div class="course-card-primary">
-                        <span class="course-info">
-                            <p class="education-type">Bilgeİş</p>
-                            <h3 class="education-name">Python - 2</h3>
-                        </span>
-                        <img src="../img/bilgeis.png" alt="Türiye - EU">
-                    </div>
-                    <a class="view-certificate" href="/certs/code/bilgeis_python2.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-                <div class="course-card-filler"></div>
                 <div class="course-card-filler"></div>
                 <div class="course-card-filler"></div>
             </div>
@@ -313,6 +516,7 @@
 
         <hr>
 
+        <!-- EXTRACURRICULARS -->
         <h2 class="section-title" data-target="extracurriculars-container">
             <span class='chevron'>❯</span>
             <span data-translate="extracurriculars"></span>
@@ -321,384 +525,185 @@
             <div class="cards-container-inner">
                 <div class="student-card">
                     <div class="student-card-primary">
-                        <img src="../img/gunce.png" alt="İstanbul Günceleri Logo">
+                        <img src="img/mfinue.png" alt="MFINUE Logo">
                         <span class="student-info">
-                            <h3 data-translate="social_media"></h3>
-                            <p><span data-translate="aug"></span> 2023 - <span data-translate="current"></span></p>
+                            <h3 data-translate="it_lead"></h3>
+                            <p>MFINUE • 2024 - 2026</p>
                         </span>
-
                     </div>
                     <div class="student-card-secondary">
                         <div class="experience-tags-container">
-                            <div class="student-tag"><i class="fa-solid fa-hashtag"></i><span
-                                    data-translate="social_media"></span></div>
-                            <div class="student-tag"><i class="fa-solid fa-object-group"></i><span
-                                    data-translate="graphic"></span></div>
-                            <div class="student-tag"><i class="fa-solid fa-film"></i><span
-                                    data-translate="video"></span>
-                            </div>
+                            <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span></div>
+                            <div class="student-tag"><i class="fa-solid fa-laptop-code"></i>Connect</div>
                         </div>
-                        <p class="student-desc" data-translate="gunce_desc">
-                        </p>
-                        <a class="view-certificate center-override" href="https://www.instagram.com/istanbulgunceleri"
-                            target="_blank"><img src="../img/link.svg" alt="">Instagram</a>
+                        <p class="student-desc" data-translate="mfinue_desc"></p>
                     </div>
                 </div>
                 <div class="student-card">
                     <div class="student-card-primary">
-                        <img src="../img/mfinue.png" alt="MFINUE 2024 Logo">
-                        <span class="student-info">
-                            <h3 data-translate="it_team"></h3>
-                            <p><span data-translate="may"></span> 2024 - <span data-translate="current"></span></p>
-                        </span>
-
-                    </div>
-                    <div class="student-card-secondary">
-                        <div class="experience-tags-container">
-                            <div class="student-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="webdev"></span></div>
-                            <div class="student-tag"><i class="fa-brands fa-wordpress"></i>Wordpress
-                            </div>
-                            <div class="student-tag"><i class="fa-solid fa-object-group"></i><span
-                                    data-translate="graphic"></span></div>
-
-                        </div>
-                        <p class="student-desc" data-translate="mfinue_desc">
-                        </p>
-                        <span class="horizontal-links">
-                            <a class="view-certificate center-override" href="https://mfinue.org" target="_blank"><img
-                                    src="../img/link.svg" alt="">mfinue.org</a>
-                            <a class="view-certificate center-override" href="https://connect.mfinue.org"
-                                target="_blank"><img src="../img/link.svg" alt="">MFINUE Connect</a>
-                        </span>
-
-                    </div>
-                </div>
-
-                <div class="student-card">
-                    <div class="student-card-primary">
-                        <img src="../img/sj-modern.png" alt="Saint-Joseph Logo">
+                        <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
                         <span class="student-info">
                             <h3 data-translate="coding_team"></h3>
-                            <p><span data-translate="oct"></span> 2024 - <span data-translate="current"></span></p>
+                            <p>2024 - 2026</p>
                         </span>
-
                     </div>
                     <div class="student-card-secondary">
                         <div class="experience-tags-container">
-                            <div class="student-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="webdev"></span></div>
-                            <div class="student-tag"><i class="fa-brands fa-wordpress"></i>Wordpress
-                            </div>
+                            <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span></div>
+                            <div class="student-tag"><i class="fa-brands fa-wordpress"></i>WordPress</div>
+                            <div class="student-tag"><i class="fa-brands fa-react"></i>Next.js</div>
                         </div>
-                        <p class="student-desc" data-translate="coding_desc">
-                        </p>
+                        <p class="student-desc" data-translate="coding_desc"></p>
                     </div>
                 </div>
-
                 <div class="student-card">
                     <div class="student-card-primary">
-                        <img src="../img/sj-modern.png" alt="Saint-Joseph Logo">
+                        <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
                         <span class="student-info">
-                            <h3 data-translate="innovation_team"></h3>
-                            <p><span data-translate="sep"></span> 2024 - <span data-translate="current"></span></p>
+                            <h3 data-translate="internet_club"></h3>
+                            <p>2022 - 2026</p>
                         </span>
-
                     </div>
                     <div class="student-card-secondary">
                         <div class="experience-tags-container">
-                            <div class="student-tag"><i class="fa-solid fa-code"></i><span
-                                    data-translate="webdev"></span>
-                            </div>
-                            <div class="student-tag"><i class="fa-solid fa-diagram-project"></i><span
-                                    data-translate="project_management"></span></div>
-
+                            <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span></div>
+                            <div class="student-tag"><i class="fa-brands fa-wordpress"></i>WordPress</div>
+                            <div class="student-tag"><i class="fa-brands fa-php"></i>PHP</div>
                         </div>
-                        <p class="student-desc" data-translate="innovation_desc">
-                        </p>
-
+                        <p class="student-desc" data-translate="club_desc"></p>
                     </div>
                 </div>
-
+                <div class="student-card">
+                    <div class="student-card-primary">
+                        <img src="img/sunpo.png" alt="SUNPO Logo">
+                        <span class="student-info">
+                            <h3 data-translate="sunpo_role"></h3>
+                            <p>SUNPO • 2024 - <span data-translate="current"></span></p>
+                        </span>
+                    </div>
+                    <div class="student-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="student-tag"><i class="fa-solid fa-sliders"></i><span data-translate="sound_light"></span></div>
+                            <div class="student-tag"><i class="fa-brands fa-google"></i>Apps Script</div>
+                        </div>
+                        <p class="student-desc" data-translate="sunpo_desc"></p>
+                    </div>
+                </div>
+                <div class="student-card">
+                    <div class="student-card-primary">
+                        <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
+                        <span class="student-info">
+                            <h3 data-translate="innovation_team"></h3>
+                            <p>2024 - <span data-translate="current"></span></p>
+                        </span>
+                    </div>
+                    <div class="student-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="student-tag"><i class="fa-solid fa-lightbulb"></i><span data-translate="innovation"></span></div>
+                            <div class="student-tag"><i class="fa-solid fa-trophy"></i>Hackathon Top 3</div>
+                        </div>
+                        <p class="student-desc" data-translate="innovation_desc"></p>
+                    </div>
+                </div>
+                <div class="student-card">
+                    <div class="student-card-primary">
+                        <img src="img/tutam.png" alt="Tutam Tutam Logo">
+                        <span class="student-info">
+                            <h3 data-translate="it_team"></h3>
+                            <p>Tutam Tutam Matematik Festivali • 2024 - 2025</p>
+                        </span>
+                    </div>
+                    <div class="student-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="student-tag"><i class="fa-solid fa-code"></i>.NET</div>
+                        </div>
+                        <p class="student-desc" data-translate="tutam_desc"></p>
+                    </div>
+                </div>
+                <div class="student-card">
+                    <div class="student-card-primary">
+                        <img src="img/tedx.png" alt="TEDx Logo">
+                        <span class="student-info">
+                            <h3 data-translate="it_team"></h3>
+                            <p>TEDx Saint-Joseph • 2025</p>
+                        </span>
+                    </div>
+                    <div class="student-card-secondary">
+                        <div class="experience-tags-container">
+                            <div class="student-tag"><i class="fa-solid fa-sliders"></i><span data-translate="sound_light"></span></div>
+                        </div>
+                        <p class="student-desc" data-translate="tedx_desc"></p>
+                    </div>
+                </div>
                 <div class="student-card-filler"></div>
                 <div class="student-card-filler"></div>
-
             </div>
         </div>
 
         <hr>
 
-        <h2 class="section-title" data-target="porjects-container">
+        <!-- PROJECTS -->
+        <h2 class="section-title" data-target="projects-container">
             <span class='chevron'>❯</span>
             <span data-translate="projects"></span>
         </h2>
-        <div class="cards-container" id="porjects-container">
+        <div class="cards-container" id="projects-container">
             <div class="student-card">
                 <div class="student-card-primary">
-                    <img src="../img/sj-modern.png" alt="Saint-Joseph Logo">
+                    <img src="img/mfinue.png" alt="MFINUE Logo">
                     <span class="student-info">
-                        <h3>Metaclass</h3>
-                        <p data-translate="digital_education"></p>
+                        <h3>MFINUE Connect</h3>
+                        <p data-translate="software"></p>
                     </span>
-
                 </div>
                 <div class="student-card-secondary">
                     <div class="experience-tags-container">
-                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span>
-                        </div>
-                        <div class="student-tag"><i class="fa-brands fa-react"></i>React</div>
-                        <div class="student-tag"><i class="fa-brands fa-google"></i>Firebase</div>
+                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span></div>
                     </div>
-                    <p class="student-desc" data-translate="metaclass_desc">
-                    </p>
-                    <a class="view-certificate center-override" href="https://metaclass.dens.dev" target="_blank"><img
-                            src="../img/link.svg" alt=""><span data-translate="visit_site"></span></a>
+                    <p class="student-desc" data-translate="connect_desc"></p>
+                    <a class="view-certificate center-override" href="https://connect.mfinue.org" target="_blank"><img src="img/link.svg" alt=""><span data-translate="visit_site"></span></a>
                 </div>
             </div>
             <div class="student-card">
                 <div class="student-card-primary">
-                    <img src="../img/disabled.svg" alt="Disabled Icon">
+                    <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
                     <span class="student-info">
-                        <h3>Mavi Dokunuş</h3>
-                        <p data-translate="stem"></p>
-                    </span>
-
-                </div>
-                <div class="student-card-secondary">
-                    <div class="experience-tags-container">
-                        <div class="student-tag"><i class="fa-brands fa-raspberry-pi"></i>Raspberry Pi</div>
-                        <div class="student-tag"><i class="fa-solid fa-trophy"></i>Samsung Geleceğin Mucitleri</div>
-                        <div class="student-tag"><i class="fa-solid fa-trophy"></i>TÜBİTAK</div>
-
-                    </div>
-                    <p class="student-desc" data-translate="mavidokunus_desc">
-                    </p>
-                    <a class="view-certificate center-override" href="/certs/comp/md_samsung.pdf" target="_blank"><img
-                            src="../img/certificate.svg" alt=""><span
-                            data-translate="view_certificate"></span>&nbsp;(Geleceğin Mucitleri)</a>
-                    <a class="view-certificate center-override" href="/certs/comp/md_tubitak.pdf" target="_blank"><img
-                            src="../img/certificate.svg" alt=""><span
-                            data-translate="view_certificate"></span>&nbsp;(TÜBİTAK)</a>
-                </div>
-            </div>
-            <div class="student-card">
-                <div class="student-card-primary">
-                    <img src="../img/dropoutcode.png" alt="Dropout Code Logo">
-                    <span class="student-info">
-                        <h3>dropoutcode.com</h3>
+                        <h3>Sport en Fête</h3>
                         <p data-translate="website"></p>
                     </span>
-
                 </div>
                 <div class="student-card-secondary">
                     <div class="experience-tags-container">
-                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span>
-                        </div>
+                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span></div>
+                        <div class="student-tag"><i class="fa-brands fa-react"></i>Next.js</div>
                     </div>
-                    <p class="student-desc" data-translate="dropout_web_desc">
-                    </p>
-                    <a class="view-certificate center-override" href="https://dropoutcode.com" target="_blank"><img
-                            src="../img/link.svg" alt=""><span data-translate="visit_site"></span></a>
+                    <p class="student-desc" data-translate="sport_desc"></p>
+                    <a class="view-certificate center-override" href="https://sport-en-fete.sj.k12.tr/" target="_blank"><img src="img/link.svg" alt=""><span data-translate="visit_site"></span></a>
                 </div>
             </div>
             <div class="student-card">
                 <div class="student-card-primary">
-                    <img src="../img/chemistry.svg" alt="Chemistry Icon">
+                    <img src="img/sj-modern.png" alt="Saint-Joseph Logo">
                     <span class="student-info">
-                        <h3 data-translate="eau"></h3>
-                        <p data-translate="chemistry_project"></p>
+                        <h3 data-translate="alumni"></h3>
+                        <p data-translate="website"></p>
                     </span>
-
                 </div>
                 <div class="student-card-secondary">
                     <div class="experience-tags-container">
-                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span>
-                        </div>
-                        <div class="student-tag"><i class="fa-solid fa-book-open-reader"></i><span
-                                data-translate="research"></span></div>
-                        <div class="student-tag"><i class="fa-solid fa-flask"></i><span
-                                data-translate="chemistry"></span></div>
-                        <div class="student-tag"><i class="fa-solid fa-seedling"></i><span
-                                data-translate="environment"></span></div>
+                        <div class="student-tag"><i class="fa-brands fa-wordpress"></i>WordPress</div>
+                        <div class="student-tag"><i class="fa-brands fa-php"></i>PHP</div>
                     </div>
-                    <p class="student-desc" data-translate="eau_desc">
-                    </p>
-                    <a class="view-certificate center-override" href="https://eau.dens.dev" target="_blank"><img
-                            src="../img/link.svg" alt=""><span data-translate="visit_site"></span></a>
+                    <p class="student-desc" data-translate="alumni_desc"></p>
                 </div>
             </div>
-            <div class="student-card">
-                <div class="student-card-primary">
-                    <img src="../img/favicon-black.png" alt="Chemistry Icon">
-                    <span class="student-info">
-                        <h3>dens.dev</h3>
-                        <p data-translate="web_games"></p>
-                    </span>
-
-                </div>
-                <div class="student-card-secondary">
-                    <div class="experience-tags-container">
-                        <div class="student-tag"><i class="fa-solid fa-code"></i><span data-translate="webdev"></span>
-                        </div>
-                        <div class="student-tag"><i class="fa-solid fa-gift"></i><span data-translate="fun"></span>
-                        </div>
-                    </div>
-                    <p class="student-desc" data-translate="dens_desc">
-                    </p>
-                    <a class="view-certificate center-override" href="https://dens.dev" target="_blank"><img
-                            src="../img/link.svg" alt=""><span data-translate="visit_site"></span></a>
-                </div>
-            </div>
-            <div class="student-card-filler"></div>
             <div class="student-card-filler"></div>
             <div class="student-card-filler"></div>
         </div>
 
         <hr>
 
-        <h2 class="section-title" data-target="grades-container">
-            <span class='chevron'>❯</span>
-            <span data-translate="grades"></span>
-        </h2>
-        <div class="cards-container" id="grades-container">
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3 data-translate="grade_prep"></h3>
-                        <p>2020-2021</p>
-                    </span>
-                    <span class="test-score">
-                        97.06<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="placements">
-                        <span class="placement-third placement-class" data-translate="class_3rd"></span>
-                        <span class="placement-other placement-grade" data-translate="grade_top10"></span>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="first_term"></p>
-                        <p><b>97.06</b> /100</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="second_term"></p>
-                        <p><b class="tooltip">N/A <span class="tooltip-text"
-                                    data-translate="covid_disclaimer"></span></b>
-                        </p>
-                    </span>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3 data-translate="grade_9"></h3>
-                        <p>2021-2022</p>
-                    </span>
-                    <span class="test-score">
-                        98.28<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="placements">
-                        <span class="placement-first placement-class" data-translate="class_1st"></span>
-                        <span class="placement-other placement-grade" data-translate="grade_top10"></span>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="first_term"></p>
-                        <p><b>97.94</b> /100</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="second_term"></p>
-                        <p><b>98.63</b> /100</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/edu/honor_2022.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="honor_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3 data-translate="grade_10"></h3>
-                        <p>2022-2023</p>
-                    </span>
-                    <span class="test-score">
-                        98.65<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="placements">
-                        <span class="placement-first placement-class" data-translate="class_1st"></span>
-                        <span class="placement-third placement-grade" data-translate="grade_3rd"></span>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="first_term"></p>
-                        <p><b>98.91</b> /100</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="second_term"></p>
-                        <p><b>98.39</b> /100</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/edu/honor_2023.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="honor_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3 data-translate="grade_11"></h3>
-                        <p>2023-2024</p>
-                    </span>
-                    <span class="test-score">
-                        98.91<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="placements">
-                        <span class="placement-first placement-class" data-translate="class_1st"></span>
-                        <span class="placement-first placement-grade" data-translate="grade_1st"></span>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="first_term"></p>
-                        <p><b>98.83</b> /100</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="second_term"></p>
-                        <p><b>98.99</b> /100</p>
-                    </span>
-                </div>
-            </div>
-            <!--<div class="test-card">
-            <div class="test-card-primary">
-                <span class="test-info">
-                    <h3>12th Grade</h3>
-                    <p>2024-2025 – Current</p>
-                </span>
-                <span class="test-score">
-                    <span> /100</span>
-                </span>
-            </div>
-            <div class="test-card-secondary">
-                <span class="placements">
-                    <span class="placement-other placement-class">-</span>
-                    <span class="placement-other placement-grade">-</span>
-                </span>
-                <span class="test-subscore">
-                    <p>First Term</p>
-                    <p><b></b> /100</p>
-                </span>
-                <span class="test-subscore">
-                    <p>Second Term</p>
-                    <p><b></b> /100</p>
-                </span>
-            </div>
-        </div>-->
-            <div class="test-card-filler"></div>
-            <div class="test-card-filler"></div>
-            <div class="test-card-filler"></div>
-        </div>
-
-        <hr>
-
+        <!-- TEST RESULTS -->
         <h2 class="section-title" data-target="tests-container">
             <span class='chevron'>❯</span>
             <span data-translate="test_results"></span>
@@ -707,176 +712,33 @@
             <div class="test-card">
                 <div class="test-card-primary">
                     <span class="test-info">
-                        <h3>SAT</h3>
-                        <p><span data-translate="may"></span> 2024</p>
+                        <h3>IELTS</h3>
+                        <p><b>CEFR C1</b></p>
                     </span>
-                    <span class="test-score">
-                        1490<span> /1600</span>
-                    </span>
+                    <span class="test-score">7.5<span> /9</span></span>
                 </div>
                 <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="maths"></p>
-                        <p><b>790</b> /800</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="english"></p>
-                        <p><b>700</b> /800</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/edu/sat.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3>DALF C2</h3>
-                        <p><span data-translate="jun"></span> 2024</p>
-                    </span>
-                    <span class="test-score">
-                        67<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="oral">
-                        <p>
-                        <p><b>25</b> /50</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="written"></p>
-                        <p><b>42</b> /50</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/lang/dalf_c2.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    <span class="test-subscore"><p data-translate="listening"></p><p><b>9.0</b> /9</p></span>
+                    <span class="test-subscore"><p data-translate="reading"></p><p><b>8.5</b> /9</p></span>
+                    <span class="test-subscore"><p data-translate="speaking"></p><p><b>6.5</b> /9</p></span>
+                    <span class="test-subscore"><p data-translate="writing"></p><p><b>6.5</b> /9</p></span>
+                    <a class="view-certificate" href="certs/lang/ielts.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
                 </div>
             </div>
             <div class="test-card">
                 <div class="test-card-primary">
                     <span class="test-info">
                         <h3>DALF C1</h3>
-                        <p><span data-translate="jun"></span> 2024</p>
+                        <p><span data-translate="jun"></span> 2026 • <b>CEFR C1</b></p>
                     </span>
-                    <span class="test-score">
-                        53.5<span> /100</span>
-                    </span>
+                    <span class="test-score">53.5<span> /100</span></span>
                 </div>
                 <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="listening"></p>
-                        <p><b>15</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="reading"></p>
-                        <p><b>14</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="writing"></p>
-                        <p><b>11.5</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="speaking"></p>
-                        <p><b>13</b> /25</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/lang/dalf_c1.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3>DELF B2</h3>
-                        <p><span data-translate="feb"></span> 2024</p>
-                    </span>
-                    <span class="test-score">
-                        93<span> /100</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="listening"></p>
-                        <p><b>22.5</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="reading"></p>
-                        <p><b>23.5</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="writing"></p>
-                        <p><b>22</b> /25</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="speaking"></p>
-                        <p><b>25</b> /25</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/lang/delf_b2.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3>IELTS Academic</h3>
-                        <p><span data-translate="jun"></span> 2024 • <b>CEFR C1</b></p>
-                    </span>
-                    <span class="test-score">
-                        8.0<span> /9</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="listening"></p>
-                        <p><b>9.0</b> /9</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="reading"></p>
-                        <p><b>8.5</b> /9</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="writing"></p>
-                        <p><b>7.0</b> /9</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="speaking"></p>
-                        <p><b>8.0</b> /9</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/lang/ielts.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
-                </div>
-            </div>
-            <div class="test-card">
-                <div class="test-card-primary">
-                    <span class="test-info">
-                        <h3>Cambridge FCE</h3>
-                        <p><span data-translate="jun"></span> 2021 • <b>CEFR C1</b></p>
-                    </span>
-                    <span class="test-score">
-                        182<span> /190</span>
-                    </span>
-                </div>
-                <div class="test-card-secondary">
-                    <span class="test-subscore">
-                        <p data-translate="reading"></p>
-                        <p><b>178</b> /190</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="use_of_english"></p>
-                        <p><b>187</b> /190</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="writing"></p>
-                        <p><b>175</b> /190</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="listening"></p>
-                        <p><b>182</b> /190</p>
-                    </span>
-                    <span class="test-subscore">
-                        <p data-translate="speaking"></p>
-                        <p><b>186</b> /190</p>
-                    </span>
-                    <a class="view-certificate" href="/certs/lang/fce.pdf" target="_blank"><img
-                            src="../img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                    <span class="test-subscore"><p data-translate="listening"></p><p><b>16</b> /25</p></span>
+                    <span class="test-subscore"><p data-translate="reading"></p><p><b>9</b> /25</p></span>
+                    <span class="test-subscore"><p data-translate="writing"></p><p><b>10.5</b> /25</p></span>
+                    <span class="test-subscore"><p data-translate="speaking"></p><p><b>18</b> /25</p></span>
+                    <a class="view-certificate" href="certs/lang/dalf_c1.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
                 </div>
             </div>
             <div class="test-card-filler"></div>
@@ -885,6 +747,7 @@
 
         <hr>
 
+        <!-- LANGUAGES -->
         <h2 class="section-title" data-target="languages-container">
             <span class='chevron'>❯</span>
             <span data-translate="languages"></span>
@@ -897,38 +760,18 @@
                     <h3 class="lang-level" data-translate="mother_tongue"></h3>
                 </span>
             </div>
-
-            <div class="lang-card">
-                <img src="../img/de.svg" alt="Germany">
-                <span class="lang-info">
-                    <h3 class="lang-name" data-translate="german"></h3>
-                    <h3 class="lang-level" data-translate="father_tongue"></h3>
-                </span>
-            </div>
-
-            <div class="lang-card">
-                <img src="../img/fr.svg" alt="France">
-                <span class="lang-info">
-                    <h3 class="lang-name" data-translate="french"></h3>
-                    <h3 class="lang-level tooltip"><span data-translate="c2"></span><span class="tooltip-text">
-                            DALF C2 67/100</span></h3>
-                </span>
-            </div>
-
             <div class="lang-card">
                 <img src="../img/gb.svg" alt="UK">
                 <span class="lang-info">
                     <h3 class="lang-name" data-translate="english"></h3>
-                    <h3 class="lang-level tooltip"><span data-translate="c1"></span><span class="tooltip-text">
-                            IELTS 8.0 | FCE 182/190</span></h3>
+                    <h3 class="lang-level tooltip"><span data-translate="c1"></span><span class="tooltip-text">IELTS 7.5</span></h3>
                 </span>
             </div>
-
             <div class="lang-card">
-                <img src="../img/latin.jpg" alt="Latin">
+                <img src="../img/fr.svg" alt="France">
                 <span class="lang-info">
-                    <h3 class="lang-name" data-translate="latin"></h3>
-                    <h3 class="lang-level" data-translate="learning"></h3>
+                    <h3 class="lang-name" data-translate="french"></h3>
+                    <h3 class="lang-level tooltip"><span data-translate="c1"></span><span class="tooltip-text">DALF C1 53.5/100</span></h3>
                 </span>
             </div>
             <div class="lang-card-filler"></div>
@@ -938,161 +781,96 @@
 
         <hr>
 
+        <!-- COMPETITIONS & SPORTS -->
         <h2 class="section-title" data-target="competitions-container">
             <span class="chevron">❯</span><span data-translate="competitions"></span>
         </h2>
         <div class="cards-container" id="competitions-container">
-            <div class="competition-card">
+            <div class="competition-card competition-card-wide" style="width:calc(100% - 8px) !important;flex-basis:100%;">
                 <div class="competition-card-primary">
                     <span class="competition-info">
-                        <h3 data-translate="kangourou"></h3>
-                        <p><span data-translate="french"></span> • <a href="https://mathkang.org"
-                                target="_blank">mathkang.org</a></p>
+                        <h3>FIRST Robotics Competition</h3>
+                        <p>FRC 10043 Conscius Robotics • <a href="https://www.firstinspires.org" target="_blank">firstinspires.org</a></p>
                     </span>
                 </div>
                 <div class="competition-card-secondary">
                     <span class="competition-item">
-                        <p class="competition-year">2023</p>
-                        <p>Seconde</p>
-                        <p><b><i class="fa-solid fa-ranking-star"></i> 0.08%</b></p>
-                        <p><b>#9</b>&nbsp;/11459</p>
-                        <p><a class="view-competition-certificate" href="/certs/comp/kangourou_2023.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
+                        <p class="competition-year">2026</p>
+                        <p>Rebuilt • İstanbul Regional</p>
+                        <p><b><span data-translate="alliance_captain"></span></b></p>
+                        <p data-translate="team_captain"></p>
                     </span>
-
                     <span class="competition-item">
-                        <p class="competition-year">2024</p>
-                        <p>1ère spé. Maths</p>
-                        <p><b><i class="fa-solid fa-ranking-star"></i> 0.99%</b></p>
-                        <p><b>#39</b>&nbsp;/3901</p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/kangourou_2024.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
+                        <p class="competition-year">2026</p>
+                        <p>Rebuilt • Ankara Regional</p>
+                        <p><b>🏆 <span data-translate="regional_winners"></span></b></p>
+                        <p data-translate="team_captain"></p>
+                    </span>
+                    <span class="competition-item">
+                        <p class="competition-year">2026</p>
+                        <p>Rebuilt • Ankara Regional</p>
+                        <p><b>🏆 <span data-translate="sustainability"></span></b></p>
+                        <p data-translate="team_captain"></p>
+                    </span>
+                    <span class="competition-item">
+                        <p class="competition-year">2025</p>
+                        <p>Reefscape • Marmara Regional</p>
+                        <p><b>🏆 <span data-translate="regional_finalists"></span></b></p>
+                        <p data-translate="team_captain"></p>
+                    </span>
+                    <a class="view-certificate" href="certs/comp/frc.pdf" target="_blank"><img src="img/certificate.svg"><span data-translate="view_certificate"></span></a>
+                </div>
+            </div>
+            <div class="competition-card">
+                <div class="competition-card-primary">
+                    <span class="competition-info">
+                        <h3>FIRST LEGO League</h3>
+                        <p>Believ3r • Roboys</p>
+                    </span>
+                </div>
+                <div class="competition-card-secondary">
+                    <span class="competition-item">
+                        <p class="competition-year">2019</p>
+                        <p>City Shaper</p>
+                        <p><b data-translate="best_software"></b></p>
+                    </span>
+                    <span class="competition-item">
+                        <p class="competition-year">2017</p>
+                        <p>Hydrodynamics</p>
+                        <p><b data-translate="mech_captain"></b></p>
                     </span>
                 </div>
             </div>
             <div class="competition-card">
                 <div class="competition-card-primary">
                     <span class="competition-info">
-                        <h3 data-translate="castor"></h3>
-                        <p><span data-translate="french"></span> • <a href="https://castor-informatique.fr"
-                                target="_blank">castor-informatique.fr</a></p>
-                    </span>
-                </div>
-                <div class="competition-card-secondary">
-
-                    <span class="competition-item">
-                        <p class="competition-year">2022</p>
-                        <p>Seconde</p>
-                        <p><b><i class="fa-solid fa-ranking-star"></i> 0.3%</b></p>
-                        <p><b>#125</b>&nbsp;/44757</p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/castor_2022.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
-                    </span>
-                    <span class="competition-item">
-                        <p class="competition-year">2023</p>
-                        <p>1ère</p>
-                        <p><b><i class="fa-solid fa-ranking-star"></i> 2.1%</b></p>
-                        <p><b>#231</b>&nbsp;/10824</p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/castor_2023.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
-                    </span>
-
-                </div>
-            </div>
-            <div class="competition-card">
-                <div class="competition-card-primary">
-                    <span class="competition-info">
-                        <h3 data-translate="waterloo"></h3>
-                        <p><span data-translate="french"></span> • <a href="https://cemc.uwaterloo.ca"
-                                target="_blank">cemc.uwaterloo.ca</a></p>
+                        <h3 data-translate="sports"></h3>
+                        <p data-translate="sports_sub"></p>
                     </span>
                 </div>
                 <div class="competition-card-secondary">
                     <span class="competition-item">
-                        <p class="competition-year">2024</p>
-                        <p><b data-translate="school_champion"></b></p>
-                        <p data-translate="intl_honor_roll">International Honor Roll</p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/fermat_2024.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
-                    </span>
-                </div>
-            </div>
-            <div class="competition-card">
-                <div class="competition-card-primary">
-                    <span class="competition-info">
-                        <h3 data-translate="cs"></h3>
-                        <p><span data-translate="french"></span> • Saint-Joseph
-                        </p>
-                    </span>
-                </div>
-                <div class="competition-card-secondary">
-                    <span class="competition-item">
-                        <p class="competition-year">2022</p>
-                        <p data-translate="grade_9"></p>
-                        <p data-translate="participation"></p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/concours_2022.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
-
+                        <p data-translate="squash"></p>
+                        <p>2024-2026</p>
+                        <p>TR U17 #6 • Balkan U19 #17</p>
                     </span>
                     <span class="competition-item">
-                        <p class="competition-year">2023</p>
-                        <p data-translate="grade_10"></p>
-                        <p data-translate="participation"></p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/concours_2023.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
-
+                        <p data-translate="swimming"></p>
+                        <p>2018-2021</p>
+                        <p>Beşiktaş • BBSK</p>
                     </span>
                     <span class="competition-item">
-                        <p class="competition-year">2024</p>
-                        <p data-translate="grade_11"></p>
-                        <p><b data-translate="silver"></b></p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/concours_2024.pdf"
-                                target="_blank"><img src="../img/certificate.svg"><span
-                                    data-translate="view"></span></a>
-                        </p>
+                        <p data-translate="hockey"></p>
+                        <p>2014-2018</p>
+                        <p>İBB</p>
                     </span>
-
-                </div>
-            </div>
-            <div class="competition-card">
-                <div class="competition-card-primary">
-                    <span class="competition-info">
-                        <h3 data-translate="coder"></h3>
-                        <p>Saint-Joseph</p>
-                    </span>
-                </div>
-                <div class="competition-card-secondary">
-                    <span class="competition-item">
-                        <p class="competition-year">2022</p>
-                        <p data-translate="grade_9"></p>
-                        <p><b data-translate="grade_champion"></b></p>
-                        <p> <a class="view-competition-certificate" href="/certs/comp/coder.pdf" target="_blank"><img
-                                    src="../img/certificate.svg"><span data-translate="view"></span></a>
-                        </p>
-                    </span>
-
                 </div>
             </div>
             <div class="competition-card-filler"></div>
             <div class="competition-card-filler"></div>
-
         </div>
     </div>
-    <div class="footer"><b>CV v2 • © 2024</b> <br>
+    <div class="footer"><b>CV v3 • © 2026</b> <br>
         <span data-translate="created_by"></span>
     </div>
 </body>
