@@ -25,7 +25,7 @@ const translations = {
         events: "Event Management", logistics: "Logistics",
         production: "Production Line", automation: "Automation", robotics: "Robotics",
         innovation: "Innovation", sound_light: "Sound & Lighting",
-        cofounder_captain: "Co-founder & Captain",
+        cofounder_captain: "Co-founder & Mentor",
         event_director: "Event Director",
         conscius_desc: "Co-founded the team and later coached and led it as Captain. Led the robot design, production, construction and strategy. Reached the finals in both seasons (Reefscape 2025, Rebuilt 2026); the 2026 season brought the Winner Award, Sustainability Award and Safety All Star Award at the Ankara Regional.",
         ftc_desc: "Co-organized the 2026 Kadıköy FTC Off-Season event, coordinating event logistics and competition operations.",
